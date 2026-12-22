@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate | Smart Study Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="authPage" class="auth-page">
+  <div class="auth-decoration decoration-one"></div>
+  <div class="auth-decoration decoration-two"></div>
+  <div class="auth-card">
+    <div class="auth-logo">✦</div>
+    <div class="eyebrow">YOUR PERSONAL STUDY SPACE</div>
+    <h1>Study<span>Mate</span></h1>
+    <p class="muted">พื้นที่เล็ก ๆ ที่ช่วยให้การเรียนเป็นเรื่องง่าย</p>
+
+    <div id="loginForm">
+      <h2>ยินดีต้อนรับกลับมา 👋</h2>
+      <p class="muted form-subtitle">เข้าสู่ระบบเพื่อจัดการการเรียนของคุณ</p>
+      <label>อีเมล</label>
+      <input id="loginEmail" type="email" placeholder="example@email.com">
+      <label>รหัสผ่าน</label>
+      <input id="loginPassword" type="password" placeholder="กรอกรหัสผ่าน">
+      <button class="primary full" onclick="login()">เข้าสู่ระบบ <span>→</span></button>
+      <p class="auth-switch">ยังไม่มีบัญชี? <a onclick="showRegister()">สมัครสมาชิก</a></p>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <h2>สร้างบัญชีใหม่ ✨</h2>
+      <p class="muted form-subtitle">เริ่มต้นวางแผนการเรียนไปด้วยกัน</p>
+      <label>ชื่อที่แสดง</label>
+      <input id="registerName" placeholder="ชื่อของคุณ">
+      <label>อีเมล</label>
+      <input id="registerEmail" type="email" placeholder="example@email.com">
+      <label>รหัสผ่าน (อย่างน้อย 6 ตัว)</label>
+      <input id="registerPassword" type="password" placeholder="ตั้งรหัสผ่าน">
+      <button class="primary full" onclick="register()">สมัครสมาชิก <span>→</span></button>
+      <p class="auth-switch">มีบัญชีแล้ว? <a onclick="showLogin()">เข้าสู่ระบบ</a></p>
+    </div>
+    <p id="authMessage" class="message"></p>
+  </div>
+</section>
+
+<!-- APPLICATION -->
+<div id="appPage" class="app-shell hidden">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>Study<span>Mate</span><small>SMART STUDY SPACE</small></div>
+    </div>
+
+    <div class="side-profile">
+      <img id="sideAvatar" src="" alt="Profile">
+      <div class="side-user">
+        <strong id="sideName">นักเรียน</strong>
+        <small>My Study Account</small>
+      </div>
+      <span class="online-dot"></span>
+    </div>
+
+    <div class="nav-label">เมนูหลัก</div>
+    <nav class="main-nav">
+      <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard',this)"><span>⌂</span> ภาพรวม</button>
+      <button class="nav-item" data-page="tasks" onclick="showPage('tasks',this)"><span>▤</span> งานและการบ้าน</button>
+      <button class="nav-item" data-page="calendar" onclick="showPage('calendar',this)"><span>▦</span> ปฏิทินการเรียน</button>
+      <button class="nav-item" data-page="planner" onclick="showPage('planner',this)"><span>▧</span> แผนอ่านหนังสือ</button>
+      <button class="nav-item" data-page="progress" onclick="showPage('progress',this)"><span>◔</span> สถิติการเรียน</button>
+      <button class="nav-item" data-page="notifications" onclick="showPage('notifications',this)"><span>♧</span> การแจ้งเตือน <b id="navAlertCount" class="nav-count">0</b></button>
+    </nav>
+
+    <div class="nav-label">บัญชีของฉัน</div>
+    <nav>
+      <button class="nav-item" data-page="profile" onclick="showPage('profile',this)"><span>♙</span> โปรไฟล์</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="quote-card">
+        <span>✧ คำคมวันนี้</span>
+        <p>“ความสำเร็จเริ่มต้นจากก้าวเล็ก ๆ ในทุกวัน”</p>
+      </div>
+      <button class="logout-btn" onclick="logout()">↪ ออกจากระบบ</button>
+      <small class="version">STUDYMATE VERSION 2.0</small>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+      <div class="breadcrumb">My Workspace <span>/</span> <b id="pageTitle">ภาพรวม</b></div>
+      <div class="top-actions">
+        <button class="icon-button" onclick="showPage('notifications')" title="การแจ้งเตือน">♧<i id="topAlertDot"></i></button>
+        <button class="top-user" onclick="showPage('profile')">
+          <img id="topAvatar" src="" alt="Profile">
+          <span id="topName">ผู้ใช้งาน</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">MONDAY MOTIVATION · YOUR STUDY SPACE</div>
+            <h1>สวัสดี, <span id="welcomeName">เพื่อน</span> <span class="wave">✦</span></h1>
+            <p class="muted">ทุกความสำเร็จเริ่มต้นจากการลงมือทำ วันนี้เรามาเรียนรู้ไปด้วยกันนะ</p>
+          </div>
+          <div class="today-pill">◷ <span id="todayDate"></span></div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-label">YOUR DAILY INSPIRATION</span>
+            <h2>วางแผนวันนี้<br>เพื่อความสำเร็จในวันหน้า</h2>
+            <p>จัดระเบียบการเรียน ทำเป้าหมายให้สำเร็จทีละขั้น</p>
+            <button class="hero-button" onclick="showPage('tasks')">จัดการงานของฉัน →</button>
+          </div>
+          <div class="hero-art">
+            <div class="hero-circle"></div>
+            <div class="hero-book">📚</div>
+            <div class="floating-star star-a">✦</div>
+            <div class="floating-star star-b">✧</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span>งานทั้งหมด</span><div class="stat-icon purple">▤</div></div>
+            <h2 id="totalTasks">0</h2><small>รายการงานในระบบ</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>กำลังดำเนินการ</span><div class="stat-icon orange">◷</div></div>
+            <h2 id="pendingTasks">0</h2><small>งานที่ยังไม่เสร็จ</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>สำเร็จแล้ว</span><div class="stat-icon green">✓</div></div>
+            <h2 id="doneTasks">0</h2><small>งานที่ทำสำเร็จ</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>เวลาอ่านหนังสือ</span><div class="stat-icon pink">◷</div></div>
+            <h2 id="totalHours">0 <small>ชม.</small></h2><small>เวลาที่บันทึกทั้งหมด</small>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="surface-card">
+            <div class="card-heading">
+              <div><h3>งานที่ต้องทำ</h3><p>รายการงานที่กำลังรอคุณอยู่</p></div>
+              <button class="text-button" onclick="showPage('tasks')">ดูทั้งหมด →</button>
+            </div>
+            <div id="dashboardTasks"></div>
+          </div>
+          <div class="surface-card">
+            <div class="card-heading">
+              <div><h3>ความก้าวหน้าของฉัน</h3><p>ภาพรวมการทำงาน</p></div>
+            </div>
+            <div class="dashboard-progress">
+              <div class="donut" id="dashboardDonut"><div><strong id="dashboardPercent">0%</strong><small>สำเร็จ</small></div></div>
+              <div class="progress-legend">
+                <p><i class="legend-dot done-dot"></i> สำเร็จ <b id="legendDone">0</b></p>
+                <p><i class="legend-dot pending-dot"></i> รอดำเนินการ <b id="legendPending">0</b></p>
+              </div>
+            </div>
+          </div>
+          <div class="surface-card">
+            <div class="card-heading">
+              <div><h3>แผนอ่านล่าสุด</h3><p>บันทึกการเรียนรู้ของคุณ</p></div>
+              <button class="text-button" onclick="showPage('planner')">ดูทั้งหมด →</button>
+            </div>
+            <div id="dashboardStudies"></div>
+          </div>
+          <div class="surface-card mini-tip">
+            <div class="tip-symbol">✧</div>
+            <span>STUDY TIP</span>
+            <h3>แบ่งเวลาให้พอดี</h3>
+            <p>ลองอ่านหนังสือ 25 นาที แล้วพัก 5 นาที วิธีนี้ช่วยให้มีสมาธิได้นานขึ้น</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section id="tasks" class="page hidden">
+        <div class="page-intro">
+          <div><div class="eyebrow">STAY ORGANIZED</div><h1>งานและการบ้าน</h1><p class="muted">จัดการทุกงานให้เป็นระบบและไม่พลาดกำหนดส่ง</p></div>
+          <button class="primary" onclick="openTaskForm()">＋ เพิ่มงานใหม่</button>
+        </div>
+        <div id="taskForm" class="surface-card form-card hidden">
+          <div class="card-heading"><h3 id="taskFormTitle">เพิ่มงานใหม่</h3><button class="close-button" onclick="closeTaskForm()">✕</button></div>
+          <input id="editTaskId" type="hidden">
+          <div class="form-grid">
+            <div class="field wide"><label>ชื่องาน</label><input id="taskTitle" placeholder="เช่น ทำรายงานวิทยาศาสตร์"></div>
+            <div class="field"><label>วิชา</label><input id="taskSubject" placeholder="ชื่อวิชา"></div>
+            <div class="field"><label>วันกำหนดส่ง</label><input id="taskDate" type="date"></div>
+            <div class="field"><label>ความสำคัญ</label><select id="taskPriority"><option value="ปกติ">ปกติ</option><option value="สำคัญ">สำคัญ</option><option value="เร่งด่วน">เร่งด่วน</option></select></div>
+          </div>
+          <div class="form-actions"><button class="primary" onclick="saveTask()">บันทึกงาน</button><button class="secondary" onclick="closeTaskForm()">ยกเลิก</button></div>
+        </div>
+        <div class="surface-card">
+          <div class="toolbar">
+            <div class="search-box"><span>⌕</span><input id="taskSearch" placeholder="ค้นหาชื่องานหรือวิชา..." oninput="renderTasks()"></div>
+            <select id="taskFilter" onchange="renderTasks()"><option value="all">ทุกสถานะ</option><option value="pending">ยังไม่เสร็จ</option><option value="done">เสร็จแล้ว</option></select>
+            <select id="priorityFilter" onchange="renderTasks()"><option value="all">ทุกระดับความสำคัญ</option><option value="เร่งด่วน">เร่งด่วน</option><option value="สำคัญ">สำคัญ</option><option value="ปกติ">ปกติ</option></select>
+          </div>
+          <div id="taskList"></div>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section id="calendar" class="page hidden">
+        <div class="page-intro"><div><div class="eyebrow">PLAN YOUR TIME</div><h1>ปฏิทินการเรียน</h1><p class="muted">มองเห็นกำหนดส่งงานและจัดสรรเวลาได้ง่ายขึ้น</p></div></div>
+        <div class="calendar-layout">
+          <div class="surface-card">
+            <div class="calendar-heading">
+              <button class="calendar-arrow" onclick="changeMonth(-1)">‹</button>
+              <h2 id="calendarMonth"></h2>
+              <button class="calendar-arrow" onclick="changeMonth(1)">›</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="calendar-legend"><span><i class="legend-dot pending-dot"></i> งานที่ยังไม่เสร็จ</span><span><i class="legend-dot done-dot"></i> งานที่เสร็จแล้ว</span></div>
+          </div>
+          <div class="surface-card">
+            <div class="card-heading"><div><h3 id="selectedDateTitle">รายการกำหนดส่ง</h3><p>งานในวันที่เลือก</p></div></div>
+            <div id="selectedDateTasks"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANNER -->
+      <section id="planner" class="page hidden">
+        <div class="page-intro"><div><div class="eyebrow">BUILD YOUR ROUTINE</div><h1>แผนอ่านหนังสือ</h1><p class="muted">สร้างนิสัยการเรียนรู้และติดตามเวลาอ่านของคุณ</p></div><button class="primary" onclick="openStudyForm()">＋ เพิ่มแผนอ่าน</button></div>
+        <div class="surface-card goal-card">
+          <div><span class="eyebrow">YOUR STUDY GOAL</span><h2>เป้าหมายการอ่านหนังสือ</h2><p class="muted">กำหนดเป้าหมายชั่วโมงอ่านต่อสัปดาห์</p></div>
+          <div class="goal-setting"><input type="number" id="weeklyGoal" min="1" max="100" value="10"><span>ชั่วโมง / สัปดาห์</span><button class="secondary" onclick="saveGoal()">บันทึกเป้าหมาย</button></div>
+          <div class="goal-progress"><div class="goal-progress-head"><span>ความคืบหน้าสัปดาห์นี้</span><b id="goalText">0 / 10 ชั่วโมง</b></div><div class="progress-track"><div id="goalBar" class="progress-fill"></div></div></div>
+        </div>
+        <div id="studyForm" class="surface-card form-card hidden">
+          <div class="card-heading"><h3>บันทึกการอ่านหนังสือ</h3><button class="close-button" onclick="closeStudyForm()">✕</button></div>
+          <div class="form-grid">
+            <div class="field"><label>วิชา / หัวข้อ</label><input id="studySubject" placeholder="เช่น คณิตศาสตร์"></div>
+            <div class="field"><label>วันที่อ่าน</label><input id="studyDate" type="date"></div>
+            <div class="field"><label>จำนวนชั่วโมง</label><input id="studyHours" type="number" min="0.5" step="0.5" placeholder="เช่น 2"></div>
+          </div>
+          <div class="form-actions"><button class="primary" onclick="saveStudy()">บันทึกแผนอ่าน</button><button class="secondary" onclick="closeStudyForm()">ยกเลิก</button></div>
+        </div>
+        <div class="surface-card"><div class="card-heading"><div><h3>ประวัติการอ่านหนังสือ</h3><p>รายการที่คุณบันทึกไว้</p></div></div><div id="studyList"></div></div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progress" class="page hidden">
+        <div class="page-intro"><div><div class="eyebrow">YOUR ACHIEVEMENTS</div><h1>สถิติการเรียน</h1><p class="muted">ติดตามพัฒนาการและความสำเร็จของคุณ</p></div></div>
+        <div class="stats-grid progress-stats">
+          <div class="stat-card"><div class="stat-top"><span>งานทั้งหมด</span><div class="stat-icon purple">▤</div></div><h2 id="progressTotal">0</h2><small>งานในระบบ</small></div>
+          <div class="stat-card"><div class="stat-top"><span>งานสำเร็จ</span><div class="stat-icon green">✓</div></div><h2 id="progressDone">0</h2><small>งานที่ทำเสร็จ</small></div>
+          <div class="stat-card"><div class="stat-top"><span>ชั่วโมงอ่าน</span><div class="stat-icon pink">◷</div></div><h2 id="progressHours">0</h2><small>ชั่วโมงทั้งหมด</small></div>
+        </div>
+        <div class="surface-card chart-card">
+          <div class="card-heading"><div><h3>ภาพรวมความสำเร็จ</h3><p>สัดส่วนงานที่ทำเสร็จแล้ว</p></div></div>
+          <div class="big-progress"><div class="donut large-donut" id="progressDonut"><div><strong id="progressPercent">0%</strong><small>สำเร็จ</small></div></div><div><h2 id="progressHeadline">เริ่มต้นได้ดี!</h2><p class="muted" id="progressDescription">เพิ่มงานและทำให้สำเร็จทีละรายการ</p></div></div>
+        </div>
+        <div class="surface-card chart-card"><div class="card-heading"><div><h3>ชั่วโมงอ่านหนังสือ 7 วันล่าสุด</h3><p>สรุปเวลาการอ่านในแต่ละวัน</p></div></div><div id="weeklyChart" class="bar-chart"></div></div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="notifications" class="page hidden">
+        <div class="page-intro"><div><div class="eyebrow">DON'T MISS A THING</div><h1>การแจ้งเตือน</h1><p class="muted">ติดตามงานที่ใกล้ถึงกำหนดและงานที่ยังค้างอยู่</p></div><button class="secondary" onclick="showPage('tasks')">จัดการงาน →</button></div>
+        <div class="surface-card"><div class="card-heading"><div><h3>รายการแจ้งเตือน</h3><p>อัปเดตจากข้อมูลการเรียนของคุณ</p></div></div><div id="notificationList"></div></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profile" class="page hidden">
+        <div class="page-intro"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>โปรไฟล์ของฉัน</h1><p class="muted">จัดการข้อมูลและตกแต่งพื้นที่ส่วนตัวของคุณ</p></div></div>
+        <div class="profile-layout">
+          <div class="surface-card profile-main">
+            <div class="profile-cover"></div>
+            <div class="profile-photo-wrap"><img id="profileAvatar" src="" alt="Profile"></div>
+            <div class="profile-edit">
+              <h2>ข้อมูลส่วนตัว</h2>
+              <p class="muted">ข้อมูลนี้ใช้แสดงในพื้นที่ StudyMate ของคุณ</p>
+              <label class="upload-button">♧ เปลี่ยนรูปโปรไฟล์<input type="file" id="avatarInput" accept="image/*" hidden onchange="changeAvatar(event)"></label>
+              <div class="field"><label>ชื่อที่แสดง</label><input id="profileName" placeholder="ชื่อของคุณ"></div>
+              <div class="field"><label>อีเมล</label><input id="profileEmail" disabled></div>
+              <button class="primary" onclick="saveProfile()">บันทึกการเปลี่ยนแปลง</button>
+              <p id="profileMessage" class="message"></p>
+            </div>
+          </div>
+          <div class="surface-card account-card"><div class="stat-icon purple">✦</div><h3>บัญชี StudyMate</h3><p class="muted">พื้นที่การเรียนส่วนตัวของคุณ</p><div class="account-line"><span>สถานะบัญชี</span><b class="account-status">● ใช้งานอยู่</b></div><div class="account-line"><span>งานทั้งหมด</span><b id="accountTaskCount">0</b></div><div class="account-line"><span>แผนอ่านหนังสือ</span><b id="accountStudyCount">0</b></div></div>
+        </div>
+      </section>
+
+      <footer class="footer">Made with <span>♥</span> for your learning journey · StudyMate</footer>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
